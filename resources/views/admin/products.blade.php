@@ -6,6 +6,48 @@
     .category-list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed #ccc; }
     .category-list-item:last-child { border-bottom: none; }
     .btn-delete-cat { background: none; border: none; color: #dc3545; cursor: pointer; font-size: 12px; font-weight: bold; }
+    
+    /* --- PAGINATION STYLING --- */
+    .pagination-container {
+        margin-top: 24px;
+        padding: 16px; 
+        background: #fff; 
+        border-radius: 12px; 
+        border: 1px solid #eee; 
+        display: flex; 
+        justify-content: center; 
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .pagination-container nav div.flex.justify-between {
+        display: none; /* Menyembunyikan pagination bawaan default tailwind jika bertabrakan */
+    }
+    .pagination-container .pagination {
+        display: flex;
+        padding-left: 0;
+        list-style: none;
+        border-radius: 0.25rem;
+        margin: 0;
+    }
+    .pagination-container .page-item.active .page-link {
+        background-color: #790D16;
+        border-color: #790D16;
+        color: white;
+    }
+    .pagination-container .page-link {
+        position: relative;
+        display: block;
+        padding: 0.5rem 0.75rem;
+        margin-left: -1px;
+        line-height: 1.25;
+        color: #790D16;
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        text-decoration: none;
+    }
+    .pagination-container .page-link:hover {
+        background-color: #e9ecef;
+        border-color: #dee2e6;
+    }
 </style>
 @endsection
 
@@ -91,10 +133,23 @@
 
 <!-- BAGIAN 2: DAFTAR ETALASE -->
 <section class="admin-section" style="padding: 20px; background: transparent; margin-bottom: 24px;">
-    <h2 class="section-title" style="margin-bottom: 16px;">📋 Daftar Etalase Aktif</h2>
+    
+    <!-- HEADER DAFTAR ETALASE & FITUR SEARCH -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;">
+        <h2 class="section-title" style="margin: 0;">📋 Daftar Etalase Aktif</h2>
+        
+        <form action="{{ route('admin.products') }}" method="GET" style="display: flex; gap: 8px; background: #fff; padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama produk..." style="border: none; outline: none; padding: 4px 8px; font-size: 13px; width: 200px;">
+            @if(request('search'))
+                <a href="{{ route('admin.products') }}" style="text-decoration: none; padding: 6px 12px; font-size: 12px; font-weight: bold; color: #64748b; background: #f1f5f9; border-radius: 6px; display: flex; align-items: center;">X</a>
+            @endif
+            <button type="submit" style="background: #790D16; color: white; border: none; padding: 6px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px;">Cari</button>
+        </form>
+    </div>
+
     <div>
         <?php if($products->isEmpty()): ?>
-            <p style="color: gray; text-align: center; background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #eee;">Belum ada produk.</p>
+            <p style="color: gray; text-align: center; background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #eee;">Belum ada produk yang ditemukan.</p>
         <?php else: ?>
             <?php foreach($products as $product): ?>
             <!-- CARD ETALASE DENGAN BACKGROUND PUTIH -->
@@ -124,6 +179,13 @@
             <?php endforeach; ?>
         <?php endif; ?>
     </div>
+    
+    <!-- TOMBOL PAGINATION -->
+    @if ($products->hasPages())
+        <div class="pagination-container">
+            {{ $products->appends(request()->query())->links('pagination::bootstrap-4') }}
+        </div>
+    @endif
 </section>
 
 <!-- BAGIAN 3: KOTAK CRUD KATEGORI (DI PALING BAWAH) -->
@@ -189,4 +251,4 @@
         });
     });
 </script>
-@endsection 
+@endsection

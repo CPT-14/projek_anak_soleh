@@ -229,10 +229,11 @@
 <!-- BAND PENCARIAN & RECENT -->
 <div class="search-band">
     <div class="search-container">
-        <!-- FORM PENCARIAN -->
+        <!-- FORM PENCARIAN DENGAN PERBAIKAN -->
         <form action="{{ route('home') }}" method="GET" style="margin: 0;">
             <span class="search-icon">🔍</span>
-            <input type="text" name="search" value="{{ $searchQuery ?? '' }}" class="search-input" placeholder="Cari layanan premium (contoh: Netflix)..." required>
+            <!-- Menghapus atribut "required" agar form bisa di-submit dalam keadaan kosong -->
+            <input type="text" name="search" value="{{ $searchQuery ?? '' }}" class="search-input" placeholder="Cari layanan premium (contoh: Netflix)...">
             
             <div style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: flex; gap: 6px;">
                 @if(!empty($searchQuery))

@@ -16,34 +16,43 @@ class AdminController extends Controller
     // 1. DASHBOARD / STATISTIK PENJUALAN
     // ==========================================
     public function index(Request $request)
-{
-    // Mulai query pesanan yang sudah selesai (sesuaikan status sukses di sistem Anda)
-    $query = Order::whereIn('status', ['selesai', 'success']);
+    {
+        // Mulai query pesanan yang sudah selesai (sesuaikan status sukses di sistem Anda)
+        $query = Order::whereIn('status', ['selesai', 'success']);
 
-    // Filter berdasarkan Bulan jika dipilih
-    if ($request->filled('bulan')) {
-        $query->whereMonth('created_at', $request->bulan);
+        // Filter berdasarkan Bulan jika dipilih
+        if ($request->filled('bulan')) {
+            $query->whereMonth('created_at', $request->bulan);
+        }
+
+        // Filter berdasarkan Tahun jika dipilih
+        if ($request->filled('tahun')) {
+            $query->whereYear('created_at', $request->tahun);
+        }
+
+        // Ambil data untuk tabel dan hitung statistik berdasarkan filter
+        $soldOrders = $query->latest()->get();
+        $totalTerjual = $soldOrders->count();
+        $totalPendapatan = $soldOrders->sum('total_price');
+
+        return view('admin.dashboard', compact('soldOrders', 'totalTerjual', 'totalPendapatan'));
     }
-
-    // Filter berdasarkan Tahun jika dipilih
-    if ($request->filled('tahun')) {
-        $query->whereYear('created_at', $request->tahun);
-    }
-
-    // Ambil data untuk tabel dan hitung statistik berdasarkan filter
-    $soldOrders = $query->latest()->get();
-    $totalTerjual = $soldOrders->count();
-    $totalPendapatan = $soldOrders->sum('total_price');
-
-    return view('admin.dashboard', compact('soldOrders', 'totalTerjual', 'totalPendapatan'));
-}
 
     // ==========================================
     // 2. KELOLA PRODUK 
     // ==========================================
-    public function products()
+    public function products(Request $request)
     {
-        $products = Product::with('variants')->latest()->get();
+        // Buat query dasar
+        $query = Product::with('variants', 'stocks')->latest();
+        
+        // Cek apakah ada input pencarian dari admin
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+        
+        // Batasi 5 per halaman
+        $products = $query->paginate(5);
         
         // Ambil kategori dari database baru untuk dikirim ke view
         $product_categories = ProductCategory::latest()->get();
@@ -91,7 +100,7 @@ class AdminController extends Controller
         return back()->with('success', 'Produk dan Paket berhasil ditambahkan!');
     }
 
-  public function editProduct($id)
+    public function editProduct($id)
     {
         $product = Product::with(['variants'])->findOrFail($id);
         
@@ -100,6 +109,7 @@ class AdminController extends Controller
         
         return view('admin.products_edit', compact('product', 'product_categories'));
     }
+    
     public function updateProduct(Request $request, $id)
     {
         $request->validate([
