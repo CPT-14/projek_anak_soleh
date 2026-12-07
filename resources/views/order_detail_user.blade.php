@@ -74,7 +74,7 @@
             @if(!empty($order->payment_proof))
                 <div style="margin-top: 16px;">
                     <!-- Silakan ganti nomor WhatsApp admin (contoh: 6281234567890) di URL bawah ini -->
-                    <a href="https://wa.me/6285134889725?text=Halo%20Admin,%20saya%20sudah%20mengunggah%20bukti%20pembayaran%20untuk%20pesanan%20%23{{ $order->order_number }}" target="_blank" style="display: block; width: 100%; background: #25d366; color: white; text-align: center; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 14px; text-decoration: none; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);">
+                    <a href="https://wa.me/6285157870092?text=Halo%20Admin,%20saya%20sudah%20mengunggah%20bukti%20pembayaran%20untuk%20pesanan%20%23{{ $order->order_number }}" target="_blank" style="display: block; width: 100%; background: #25d366; color: white; text-align: center; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 14px; text-decoration: none; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);">
                         💬 Hubungi Admin
                     </a>
                 </div>
@@ -155,7 +155,7 @@
         
         <!-- === TOMBOL DIDALAM POP UP === -->
         <div style="display: flex; gap: 10px; flex-direction: column;">
-            <a href="https://wa.me/6285134889725?text=Halo%20Admin,%20saya%20sudah%20mengunggah%20bukti%20pembayaran%20untuk%20pesanan%20%23{{ $order->order_number }}" target="_blank" style="background: #25d366; color: white; text-align: center; padding: 12px; border-radius: 12px; font-weight: bold; font-size: 14px; text-decoration: none;">
+            <a href="h/6285157870092?text=Halo%20Admin,%20saya%20sudah%20mengunggah%20bukti%20pembayaran%20untuk%20pesanan%20%23{{ $order->order_number }}" target="_blank" style="background: #25d366; color: white; text-align: center; padding: 12px; border-radius: 12px; font-weight: bold; font-size: 14px; text-decoration: none;">
                 💬 Hubungi Admin
             </a>
             <button onclick="document.getElementById('successModal').style.display='none'" style="background: #f1f5f9; color: #334155; border: none; padding: 12px 28px; border-radius: 12px; font-weight: bold; font-size: 14px; cursor: pointer;">

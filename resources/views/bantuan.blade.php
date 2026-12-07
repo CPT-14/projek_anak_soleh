@@ -35,7 +35,7 @@
 
             @php
                 // GANTI 6281234567890 DENGAN NOMOR WA ASLI ANDA
-                $waAdmin = '6285134889725';
+                $waAdmin = '6285157870092';
                 $pesan = urlencode("Halo Admin QITSPREM, saya ingin bertanya tentang...");
             @endphp
 
